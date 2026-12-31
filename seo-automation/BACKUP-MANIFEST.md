@@ -1,52 +1,49 @@
-# Backup Manifest — meridianlinens.com SEO automation
+# Backup Manifest — meridianlinens.com SEO automation & lead radar
 
-_Last updated: 2026-12-31._ This repository is a text backup of the hotel-linen wholesale independent site and its SEO automation. Local working copy is the source of truth until a full `git` push is available.
+_Last updated: 2026-12-31._ This repository mirrors the hotel-linen wholesale independent site bundle, its SEO automation source, and the lead-radar source tree. The local working copy is the source of truth; this mirror is the remote fallback copy.
 
 ## Already backed up to this repo
 
-### SEO automation scripts (source of truth, non-rebuildable)
-- `seo-automation/articles/` — 12 published article JSON files (compliance-gated, English).
-- `seo-automation/scheduler.py` — daily pipeline: health → gsc_report → auto_draft → draft_journal → publish --deploy.
-- `seo-automation/auto_draft_articles.py` — deterministic safe-template drafter; consumes only `auto_eligible:true` drafts.
-- `seo-automation/gsc_report.py` — GSC Search Analytics readback scaffold; safely skips (exit 0) when no credential.
-- `seo-automation/publish_articles.py` — compliance gate + static page renderer + related-guide internal links + deploy step.
-- `seo-automation/seo_health.py` — local + online sitemap health scanner (title/meta/canonical/OG/JSON-LD/alt/h1/GA/forbidden terms + online 200 check).
-- `seo-automation/draft_journal.py` — long-tail skeleton draft generator; no fabricated specs/prices/certifications.
-- `seo-automation/compress_images.py` — two-tier JPEG compression for dist-site and v2 assets (progressive/optimize/4:2:0).
-- `seo-automation/keywords.json` — long-tail queue aligned to the 12 published/skip entries.
-- `seo-automation/config.json` — site/health/draft configuration.
-- `seo-automation/README.md` — system overview, file manifest, automation boundary, stats entry points.
-- `seo-automation/seo_daily.bat` — manual one-shot entry (health → draft).
-- `seo-automation/startup-seo.vbs` — silent scheduler launcher on login.
+### Static site bundle (`/` root, `assets/`)
+- 24 HTML pages, `robots.txt`, `sitemap.xml`, `google<verification>.html`, `.nojekyll`.
+- `assets/site.css`, `assets/site.js`, 20 compressed JPEGs in `assets/`.
+- CNAME (custom domain) is preserved and never overwritten by the backup routine.
 
-## Local assets not synced (paths and reason)
+### SEO automation source (`seo-automation/`)
+- `articles/` — 12 published article JSON files (compliance-gated, English).
+- `scheduler.py` — daily pipeline: health → gsc_report → auto_draft → draft_journal → publish --deploy.
+- `auto_draft_articles.py`, `draft_journal.py`, `publish_articles.py` — drafters and compliance-gated static renderer with related-guide internal links.
+- `seo_health.py` — local + online sitemap health scanner.
+- `gsc_report.py` — GSC readback scaffold; safely skips when no credential.
+- `compress_images.py` — two-tier JPEG compression.
+- `keywords.json`, `config.json`, `README.md`, `seo_daily.bat`, `startup-seo.vbs`.
+- `backup-to-git.ps1` — unattended mirror routine (see below).
 
-Local root: `C:\Users\Administrator\Doubao\chats\2026-12-09\new-chat`
+### Lead-radar source (`radar/`)
+- 33 Python modules (collector, mailer, reply automation, OSM/intl/pallet/CIS buyers, geo, watchdog, boot check, tests), 4 docs, launcher `.bat`/`.vbs`, `notify.ps1`, `desktop_control.cs`.
+- `chrome-extension/`, `gmail-extension/` — background/content/popup scripts and manifests (no secrets).
 
-| Local path | What it is | Why not pushed |
-| --- | --- | --- |
-| `site-audit/seo-automation/lead-keyword-candidates.json` | Lead-derived segment/market priority matrix | Derived data, recomputable from local `reddit-buyer-radar/` radar.db; text backup deferred |
-| `site-audit/seo-automation/logs/`, `drafts/`, `alerts/`, `data/`, `credentials/` | Run state, health reports, drafts, alerts, pending tokens | Runtime state and secret-bearing; not source |
-| `dist-site/` (html, `assets/site.css`, `assets/site.js`) | Static deploy bundle | Rebuildable from articles + publish pipeline; live copy is the Cloudflare Worker deployment |
-| `meridian-site-v2/`, `meridian-site/`, `meridian-site-inline/` | Site source / working copies / historical versions | Working and legacy copies; live bundle is the Worker deployment |
-| `assets/*.jpg`, `*.png` images | Binary media | Text-only channel cannot safely carry raw bytes; originals backed up locally in `seo-automation/backups/assets-orig-20261231/` |
-| `reddit-buyer-radar/` | Lead radar, mailer queue DB, watchdog/monitor/mailer scripts and backups (~7 GB) | Separate local system; large binary DB and runtime data; scripts to be sourced in a later full git push |
+## Deliberately NOT pushed (runtime state / secrets / regenerable)
 
-## Blockers to a full byte-level sync
+| Local path | Why excluded |
+| --- | --- |
+| `radar/*.json` (`mail_queue`, `mail_config`, `mail_sheets_payload`, `mail_styles_payload`, `radar_leads_read`, `radar_style_read`, `mail_build_summary`, `config`) | Live queue and lead data; regenerable from the local DB and collection runs |
+| `radar/data/`, `radar/logs/`, `radar/out/`, `radar/runtime/`, `__pycache__/`, `*.exe`, `*.pyc` | Runtime state and build artifacts |
+| `seo-automation/logs/`, `drafts/`, `alerts/`, `data/`, `credentials/` | Run state and secret-bearing tokens |
+| `lead-keyword-candidates.json` | Derived priority matrix, recomputable from the radar DB |
+| `.local-secrets/` (local machine only) | Holds the PAT; never committed, never written to `.git/config` |
 
-- No `git` CLI, no `gh`, no `winget`, no `curl`/`tar` on this machine; no `GH_TOKEN` / `.git-credentials` locally.
-- The GitHub OAuth connector holds credentials that local scripts cannot read directly; the available push channel carries text only (not raw binary or large DB dumps).
+## Backup tooling
 
-## How to complete the full backup
+- Portable MinGit: `site-audit/tools/mingit/cmd/git.exe` (v2.56.1).
+- Routine: `site-audit/backup-to-git.ps1`. It reads the PAT from `.local-secrets/github.env`, syncs only `dist-site/` (keeps CNAME), commits when staged files exist, and pushes `main` with the token embedded in the push URL.
+- The routine does NOT overwrite `mirror/seo-automation/` or `mirror/radar/` source, so a stale local copy can never roll back the remote source tree. Source-tree updates are committed on demand.
+- Remote: `https://github.com/renxinhui2022-cmd/meridian-linen-site`, branch `main`.
 
-1. Install a git CLI (or portable git) and authenticate against `renxinhui2022-cmd/meridian-linen-site`.
-2. `git add` the local root, commit the unsynced source/scripts and any text config, and push `main`.
-3. Binary images and the `dist-site` bundle go in the same push; verify the root `index.html` is the current static home (the old SPA `index.html` currently in the repo root should be replaced; keep `CNAME`).
+## Credential-dependent live steps (pending authorization)
 
-## Credential-dependent live steps (pending user authorization)
-
-- **Cloudflare Worker deploy:** wrangler OAuth is short-lived and self-refreshing inside wrangler; if refresh fails, re-run `wrangler login` in a browser or create a Workers-scoped API token in the Cloudflare dashboard and set `CLOUDFLARE_API_TOKEN`.
-- **GSC readback:** provide `GSC_TOKEN` env or `credentials/gsc_token.json` (OAuth or service-account). Scaffold skips safely until authorized. Core landing pages were manually requested for indexing in GSC on 2026-12-31.
+- **Cloudflare Worker deploy:** wrangler OAuth is short-lived and self-refreshing; if refresh fails, re-run `wrangler login` in a browser or set `CLOUDFLARE_API_TOKEN` (Workers-scoped).
+- **GSC readback:** provide `GSC_TOKEN` env or `credentials/gsc_token.json`. Scaffold skips safely until authorized. Core landing pages were manually requested for indexing on 2026-12-31.
 
 ## Locked site messaging (do not violate)
 
