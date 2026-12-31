@@ -1,13 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Lightweight SEO daily scheduler (no elevated rights, reuses the startup vbs channel).
-Checks every 60s; once past the daily run hour and not yet successful today, runs in order:
-  1) seo_health.py         site health check
-  2) gsc_report.py         read back GSC query data (safe skip without credentials)
-  3) auto_draft_articles.py  turn eligible keywords into ready article drafts
-  4) draft_journal.py      manual skeleton drafts for reference
-  5) publish_articles.py --deploy  gate, render and publish approved drafts
-No external links, no mailing. Repeated launches are blocked by the lock file.
+轻量 SEO 每日调度器（免提权，复用开机自启 vbs 通道）。
+每 60 秒检查一次；当天到点（默认 09:00）且未成功跑过，则依次执行：
+  1) seo_health.py   站点健康巡检
+  2) draft_journal.py 起草待核对指南草稿
+不做外链、不自动上线、不发信。重复启动由 lock 文件拦截。
 """
 import json
 import os
@@ -82,16 +79,16 @@ def run_step(script, extra=None):
 
 def main():
     if already_running():
-        log("scheduler already running, exit")
+        log("已有调度器在运行，退出")
         return
-    log("SEO scheduler started")
+    log("SEO 调度器启动")
     try:
         while True:
             now = datetime.now()
             state = load_state()
             today = now.strftime("%Y-%m-%d")
             if now.hour >= RUN_HOUR and state.get("last_ok") != today:
-                log(f"daily run {today}")
+                log(f"触发每日巡检 {today}")
                 hc, ho = run_step("seo_health.py")
                 log(f"health exit={hc}")
                 gc, go = run_step("gsc_report.py")

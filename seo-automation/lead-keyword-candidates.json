@@ -1,0 +1,887 @@
+{
+  "note": "由 radar.db 线索反推；仅决定落地页/内容优先级，非搜索词实测排名；关键词需 GSC 数据复核。",
+  "total_hotel_linen_leads": 5517,
+  "segment_pages": [
+    {
+      "key": "boutique_hotel",
+      "label": "Boutique hotels & design properties",
+      "leads": 68,
+      "existing_on_site": true,
+      "recommended": "keep"
+    },
+    {
+      "key": "bandb_guesthouse",
+      "label": "B&Bs, guesthouses & small hotels",
+      "leads": 381,
+      "existing_on_site": true,
+      "recommended": "keep"
+    },
+    {
+      "key": "serviced_apartment",
+      "label": "Serviced apartments & rentals",
+      "leads": 30,
+      "existing_on_site": true,
+      "recommended": "keep"
+    },
+    {
+      "key": "resort_villa",
+      "label": "Resorts, villas & retreats",
+      "leads": 102,
+      "existing_on_site": false,
+      "recommended": "new-page-after-factcheck"
+    },
+    {
+      "key": "chain_group",
+      "label": "Hotel chains & multi-property groups",
+      "leads": 112,
+      "existing_on_site": false,
+      "recommended": "new-page-after-factcheck"
+    }
+  ],
+  "markets": [
+    {
+      "country": "GB",
+      "leads": 2181,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 161
+        },
+        {
+          "key": "chain_group",
+          "leads": 76
+        },
+        {
+          "key": "resort_villa",
+          "leads": 36
+        },
+        {
+          "key": "boutique_hotel",
+          "leads": 24
+        },
+        {
+          "key": "serviced_apartment",
+          "leads": 11
+        }
+      ],
+      "top_sources": [
+        [
+          "ch",
+          2100
+        ],
+        [
+          "news",
+          52
+        ],
+        [
+          "buyer",
+          21
+        ]
+      ]
+    },
+    {
+      "country": "US",
+      "leads": 786,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 164
+        },
+        {
+          "key": "resort_villa",
+          "leads": 26
+        },
+        {
+          "key": "serviced_apartment",
+          "leads": 15
+        },
+        {
+          "key": "chain_group",
+          "leads": 12
+        },
+        {
+          "key": "boutique_hotel",
+          "leads": 9
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          718
+        ],
+        [
+          "news",
+          61
+        ],
+        [
+          "buyer",
+          4
+        ]
+      ]
+    },
+    {
+      "country": "NO",
+      "leads": 760,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "resort_villa",
+          "leads": 13
+        },
+        {
+          "key": "bandb_guesthouse",
+          "leads": 11
+        },
+        {
+          "key": "chain_group",
+          "leads": 9
+        },
+        {
+          "key": "serviced_apartment",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "brreg",
+          760
+        ]
+      ]
+    },
+    {
+      "country": "??",
+      "leads": 364,
+      "tier": "unknown",
+      "segments": [
+        {
+          "key": "boutique_hotel",
+          "leads": 21
+        },
+        {
+          "key": "resort_villa",
+          "leads": 10
+        },
+        {
+          "key": "chain_group",
+          "leads": 8
+        },
+        {
+          "key": "bandb_guesthouse",
+          "leads": 7
+        },
+        {
+          "key": "serviced_apartment",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "news",
+          226
+        ],
+        [
+          "buyer",
+          130
+        ],
+        [
+          "bsky",
+          8
+        ]
+      ]
+    },
+    {
+      "country": "CH",
+      "leads": 276,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "resort_villa",
+          "leads": 3
+        },
+        {
+          "key": "bandb_guesthouse",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          273
+        ],
+        [
+          "buyer",
+          2
+        ],
+        [
+          "news",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "DE",
+      "leads": 132,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 4
+        },
+        {
+          "key": "resort_villa",
+          "leads": 2
+        },
+        {
+          "key": "boutique_hotel",
+          "leads": 1
+        },
+        {
+          "key": "chain_group",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          80
+        ],
+        [
+          "buyer",
+          38
+        ],
+        [
+          "news",
+          14
+        ]
+      ]
+    },
+    {
+      "country": "RU",
+      "leads": 127,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 1
+        },
+        {
+          "key": "chain_group",
+          "leads": 1
+        },
+        {
+          "key": "boutique_hotel",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          82
+        ],
+        [
+          "buyer",
+          43
+        ],
+        [
+          "news",
+          2
+        ]
+      ]
+    },
+    {
+      "country": "FR",
+      "leads": 114,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "resort_villa",
+          "leads": 2
+        },
+        {
+          "key": "bandb_guesthouse",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "news",
+          36
+        ],
+        [
+          "buyer",
+          31
+        ],
+        [
+          "boamp",
+          26
+        ]
+      ]
+    },
+    {
+      "country": "ID",
+      "leads": 101,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "boutique_hotel",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "news",
+          101
+        ]
+      ]
+    },
+    {
+      "country": "KZ",
+      "leads": 80,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 2
+        },
+        {
+          "key": "boutique_hotel",
+          "leads": 1
+        },
+        {
+          "key": "resort_villa",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          79
+        ],
+        [
+          "news",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "BY",
+      "leads": 80,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "boutique_hotel",
+          "leads": 2
+        },
+        {
+          "key": "resort_villa",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          80
+        ]
+      ]
+    },
+    {
+      "country": "UZ",
+      "leads": 75,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 3
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          73
+        ],
+        [
+          "news",
+          2
+        ]
+      ]
+    },
+    {
+      "country": "AZ",
+      "leads": 75,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 5
+        },
+        {
+          "key": "resort_villa",
+          "leads": 2
+        },
+        {
+          "key": "boutique_hotel",
+          "leads": 1
+        },
+        {
+          "key": "chain_group",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          75
+        ]
+      ]
+    },
+    {
+      "country": "ES",
+      "leads": 66,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "boutique_hotel",
+          "leads": 6
+        },
+        {
+          "key": "bandb_guesthouse",
+          "leads": 5
+        }
+      ],
+      "top_sources": [
+        [
+          "news",
+          57
+        ],
+        [
+          "buyer",
+          9
+        ]
+      ]
+    },
+    {
+      "country": "KG",
+      "leads": 55,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 3
+        },
+        {
+          "key": "resort_villa",
+          "leads": 2
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          54
+        ],
+        [
+          "news",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "BR",
+      "leads": 48,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "pncp",
+          48
+        ]
+      ]
+    },
+    {
+      "country": "AT",
+      "leads": 41,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          41
+        ]
+      ]
+    },
+    {
+      "country": "IT",
+      "leads": 36,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 4
+        },
+        {
+          "key": "resort_villa",
+          "leads": 3
+        }
+      ],
+      "top_sources": [
+        [
+          "buyer",
+          21
+        ],
+        [
+          "osm",
+          13
+        ],
+        [
+          "news",
+          2
+        ]
+      ]
+    },
+    {
+      "country": "CO",
+      "leads": 32,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "secop",
+          30
+        ],
+        [
+          "osm",
+          1
+        ],
+        [
+          "buyer",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "CA",
+      "leads": 25,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 7
+        }
+      ],
+      "top_sources": [
+        [
+          "osm",
+          24
+        ],
+        [
+          "bsky",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "EU",
+      "leads": 12,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "ted",
+          12
+        ]
+      ]
+    },
+    {
+      "country": "SG",
+      "leads": 10,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "buyer",
+          8
+        ],
+        [
+          "news",
+          2
+        ]
+      ]
+    },
+    {
+      "country": "PT",
+      "leads": 6,
+      "tier": "ddp",
+      "segments": [],
+      "top_sources": [
+        [
+          "news",
+          4
+        ],
+        [
+          "buyer",
+          2
+        ]
+      ]
+    },
+    {
+      "country": "TH",
+      "leads": 6,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "boutique_hotel",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "news",
+          6
+        ]
+      ]
+    },
+    {
+      "country": "SA",
+      "leads": 6,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "news",
+          6
+        ]
+      ]
+    },
+    {
+      "country": "VN",
+      "leads": 4,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "chain_group",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "news",
+          4
+        ]
+      ]
+    },
+    {
+      "country": "IL",
+      "leads": 3,
+      "tier": "later",
+      "segments": [
+        {
+          "key": "serviced_apartment",
+          "leads": 2
+        }
+      ],
+      "top_sources": [
+        [
+          "news",
+          3
+        ]
+      ]
+    },
+    {
+      "country": "AU",
+      "leads": 3,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "chain_group",
+          "leads": 3
+        }
+      ],
+      "top_sources": [
+        [
+          "news",
+          3
+        ]
+      ]
+    },
+    {
+      "country": "AE",
+      "leads": 2,
+      "tier": "ddp",
+      "segments": [],
+      "top_sources": [
+        [
+          "buyer",
+          1
+        ],
+        [
+          "news",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "NL",
+      "leads": 2,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "bandb_guesthouse",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "buyer",
+          1
+        ],
+        [
+          "news",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "JP",
+      "leads": 2,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "buyer",
+          2
+        ]
+      ]
+    },
+    {
+      "country": "IE",
+      "leads": 1,
+      "tier": "ddp",
+      "segments": [],
+      "top_sources": [
+        [
+          "buyer",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "EE",
+      "leads": 1,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "buyer",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "EG",
+      "leads": 1,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "news",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "OM",
+      "leads": 1,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "news",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "UN",
+      "leads": 1,
+      "tier": "later",
+      "segments": [],
+      "top_sources": [
+        [
+          "ungm",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "BE",
+      "leads": 1,
+      "tier": "ddp",
+      "segments": [],
+      "top_sources": [
+        [
+          "buyer",
+          1
+        ]
+      ]
+    },
+    {
+      "country": "GR",
+      "leads": 1,
+      "tier": "ddp",
+      "segments": [
+        {
+          "key": "resort_villa",
+          "leads": 1
+        }
+      ],
+      "top_sources": [
+        [
+          "news",
+          1
+        ]
+      ]
+    }
+  ],
+  "geo_landing_priority": [
+    "GB",
+    "US",
+    "CH",
+    "DE",
+    "FR",
+    "ES",
+    "AT",
+    "IT",
+    "PT",
+    "AU"
+  ],
+  "deferred_markets": [
+    "NO",
+    "RU",
+    "ID",
+    "KZ",
+    "BY",
+    "UZ",
+    "AZ",
+    "KG",
+    "BR",
+    "CO",
+    "CA",
+    "EU",
+    "SG",
+    "TH",
+    "SA",
+    "VN",
+    "IL",
+    "JP",
+    "EE",
+    "EG",
+    "OM",
+    "UN"
+  ]
+}

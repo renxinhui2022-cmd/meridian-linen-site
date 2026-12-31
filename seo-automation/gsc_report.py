@@ -1,22 +1,22 @@
 # -*- coding: utf-8 -*-
 """
-Google Search Console (GSC) search analytics readback scaffold (zero cost, stdlib only).
+Google Search Console (GSC) 搜索数据回读脚手架（零成本、零第三方依赖）。
 
-Pulls real query / clicks / impressions / ctr / position from Search Analytics into local
-files, for keyword and topic backfill. Reads only this site's own GSC data; no scraping,
-no fabricated metrics.
+作用：把 Search Analytics 里真实的 query / clicks / impressions / ctr / position
+拉回本地，供关键词与成文选题回填参考。只读取公开于 GSC 后台的本站数据，不联网抓取、
+不伪造指标。
 
-Credential boundary (safe skip, exit 0, no error):
-  - Order: env GSC_TOKEN -> credentials/gsc_token.json ({"access_token": "..."});
-  - neither present -> status=skipped, logged, exit 0, pending authorization;
-  - token present but API 401/403/unreachable -> status=auth_pending, exit 0 with reason;
-  - only on valid auth + 200 does it write data/gsc_metrics.json.
+凭证边界（安全跳过，不报错退出）：
+  - 读取顺序：环境变量 GSC_TOKEN -> credentials/gsc_token.json（{"access_token": "..."}）；
+  - 两者都没有 -> status=skipped，留痕后退出 0，等待后续授权；
+  - 有 token 但接口返回 401/403/无法访问 -> status=auth_pending，退出 0 并记录原因；
+  - 只有拿到有效授权且接口返回 200，才写入 data/gsc_metrics.json。
 
-Authorization (either, free of charge):
-  1) OAuth desktop flow: authorize once in Google Cloud, store access/refresh token in
-     credentials/gsc_token.json;
-  2) Service account: add SA email to the GSC property, exchange signed JWT for token.
-No client secret or token is embedded here; credential files are not committed.
+授权方式（后续二选一，均不产生费用）：
+  1) OAuth 桌面授权：在 Google Cloud 控制台为本机 OAuth 客户端跑一次授权，把
+     access_token / refresh_token 存入 credentials/gsc_token.json；
+  2) 服务账号：在 GSC 资源里加入服务账号邮箱，用其已签 JWT 换取 access_token 后写入。
+脚本不内置任何 client secret 或 token，凭证文件不进版本库。
 """
 import json
 import os
@@ -37,6 +37,7 @@ LOGS = BASE / "logs"
 DATA_DIR.mkdir(exist_ok=True)
 LOGS.mkdir(exist_ok=True)
 
+# GSC 站点标识：API 要求完整 siteUrl，路径编码后拼进 URL
 SITE_ID = urllib.parse.quote(SITE_URL + "/", safe="")
 API = ("https://www.googleapis.com/webmasters/v3/sites/"
        f"{SITE_ID}/searchAnalytics/query")
@@ -79,11 +80,11 @@ def write_latest(status, note, rows=None, total=None):
     }
     (LOGS / "gsc-latest.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    md = [f"# GSC readback {out['timestamp']}", "",
-          f"- Status: **{status}**", f"- Note: {note}",
-          f"- Window: last {DAYS} days"]
+    md = [f"# GSC 回读 {out['timestamp']}", "",
+          f"- 状态：**{status}**", f"- 说明：{note}",
+          f"- 回溯窗口：近 {DAYS} 天"]
     if total:
-        md += [f"- Clicks: {total.get('clicks', 0)}  Impressions: {total.get('impressions', 0)}"]
+        md += [f"- 总点击：{total.get('clicks', 0)}　总展现：{total.get('impressions', 0)}"]
     (LOGS / "gsc-latest.md").write_text("\n".join(md), encoding="utf-8")
     return out
 
@@ -115,19 +116,19 @@ def query(token):
 def main():
     token = load_token()
     if not token:
-        write_latest("skipped", "No GSC credential (env GSC_TOKEN or credentials/gsc_token.json); pending authorization.")
+        write_latest("skipped", "未检测到 GSC 凭证（环境变量 GSC_TOKEN 或 credentials/gsc_token.json），等待授权后再回读。")
         print(json.dumps({"status": "skipped", "note": "no GSC credential"}, ensure_ascii=False))
         return 0
 
     try:
         resp = query(token)
     except urllib.error.HTTPError as e:
-        note = f"GSC HTTP {e.code}: insufficient auth or property not authorized for this client/SA."
+        note = f"GSC 返回 HTTP {e.code}：授权不足或站点未授权服务账号/OAuth 客户端。"
         write_latest("auth_pending", note)
         print(json.dumps({"status": "auth_pending", "http": e.code}, ensure_ascii=False))
         return 0
     except Exception as e:
-        write_latest("auth_pending", f"Request failed: {e}")
+        write_latest("auth_pending", f"请求失败：{e}")
         print(json.dumps({"status": "auth_pending", "error": str(e)}, ensure_ascii=False))
         return 0
 
@@ -152,7 +153,7 @@ def main():
                     "rows": rows, "totals": totals},
                    ensure_ascii=False, indent=2),
         encoding="utf-8")
-    write_latest("ok", "GSC search data read back to local.", rows, totals)
+    write_latest("ok", "GSC 搜索数据已回读本地。", rows, totals)
     print(json.dumps({"status": "ok", "queries": len(rows),
                       "clicks": totals["clicks"], "impressions": totals["impressions"]},
                      ensure_ascii=False))

@@ -52,5 +52,6 @@
       "What is a batch reference?",
       "A record of the lot and colourway a delivery came from, so a repeat order can be matched to the first delivery and keep the programme consistent."
     ]
-  ]
+  ],
+  "published_at": "2026-12-31T14:10:00+00:00"
 }

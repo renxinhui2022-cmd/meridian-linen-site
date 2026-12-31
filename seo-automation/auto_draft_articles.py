@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-Unattended article drafter (zero cost, deterministic templates, no paid API).
+无人值守成文生成器（零成本，确定性模板，不调付费 API）。
 
-Boundary:
-- Only turns keywords flagged auto_eligible:true into ready article JSON (status=draft);
-- Sections are generic procurement methodology; no fixed GSM/yarn/price/certification/performance/factory claims;
-- Output still goes through publish_articles.py compliance gate; blocked drafts never render a page;
-- Does not depend on a local LLM, to keep unattended English articles from going live uncontrolled.
+边界：
+- 只把 keywords.json 中预置了英文 title/desc/kick 的安全选题渲染为成文 JSON（status=draft）；
+- 段落为行业通用采购方法论，不写死克重/纱支/价格/认证/性能承诺/工厂身份；
+- 生成后仍由 publish_articles.py 合规闸口二次扫描，blocked 不生成页面；
+- 本地长文模型仅作为后续可选增强，本脚本不依赖模型，避免不可控英文长文直接上站。
 
-Keyword state: draft -> queued (entered the drafting pipeline). Existing published/blocked/queued slugs are skipped.
+状态机：keywords 条目 status: draft -> queued（已进入成文管线）。
+已存在成文（published/blocked/queued）的 slug 跳过，不重复生成。
 """
 import json
 import re
@@ -20,6 +21,7 @@ KW_FILE = BASE / "keywords.json"
 ART_DIR = BASE / "articles"
 ART_DIR.mkdir(exist_ok=True)
 
+# 按 group 的安全模板：section 标题 + 两段通用 paras（槽位 {kw} 填目标词）
 TEMPLATES = {
     "decision": {
         "kick": "Buying decision",
@@ -35,9 +37,12 @@ TEMPLATES = {
               "One spec sheet per category keeps later repeat orders matched to the first delivery."])
         ],
         "faq": [
-            ("What is the minimum order?", "100 pieces per item for a trade programme, consolidated into a scheduled run; final terms are confirmed on the formal quote."),
-            ("Can categories be bundled into one programme?", "Yes, groups can be combined into one scheduled run to keep batches matched and freight consolidated, with sizes named on the spec sheet."),
-            ("How is a repeat order kept matched?", "A spec sheet records the construction, colourway and batch reference; replenishments reuse that sheet so later lots match the first delivery.")
+            ("What is the minimum order?",
+             "100 pieces per item for a trade programme, consolidated into a scheduled run; final terms are confirmed on the formal quote."),
+            ("Can categories be bundled into one programme?",
+             "Yes, groups can be combined into one scheduled run to keep batches matched and freight consolidated, with sizes named on the spec sheet."),
+            ("How is a repeat order kept matched?",
+             "A spec sheet records the construction, colourway and batch reference; replenishments reuse that sheet so later lots match the first delivery.")
         ]
     },
     "segment": {
@@ -54,9 +59,12 @@ TEMPLATES = {
               "Lead time, consolidation and transit are written into the quote per shipment."])
         ],
         "faq": [
-            ("What is the minimum order for a trade programme?", "100 pieces per item, with categories consolidated where possible; final terms are confirmed on the formal quote."),
-            ("Can one programme cover several room types?", "Yes, quantities and sizes are named per room type on the spec sheet so the programme stages consistently."),
-            ("How are samples checked?", "A finished sample shows cloth hand, fit and finish at scale; sample cost and courier are quoted per style.")
+            ("What is the minimum order for a trade programme?",
+             "100 pieces per item, with categories consolidated where possible; final terms are confirmed on the formal quote."),
+            ("Can one programme cover several room types?",
+             "Yes, quantities and sizes are named per room type on the spec sheet so the programme stages consistently."),
+            ("How are samples checked?",
+             "A finished sample shows cloth hand, fit and finish at scale; sample cost and courier are quoted per style.")
         ]
     },
     "category": {
@@ -73,9 +81,12 @@ TEMPLATES = {
               "Record the batch reference so a repeat order matches the first delivery."])
         ],
         "faq": [
-            ("What is the minimum order?", "100 pieces per item for a trade programme; final terms are confirmed on the formal quote."),
-            ("Can it be ordered with the rest of the bedding?", "Yes, it can be bundled into the same programme with one size chart and batch reference."),
-            ("What goes on the spec sheet?", "Room count, sizes, rotation par, colourway and any marking; construction and dimensions are confirmed on the formal quote.")
+            ("What is the minimum order?",
+             "100 pieces per item for a trade programme; final terms are confirmed on the formal quote."),
+            ("Can it be ordered with the rest of the bedding?",
+             "Yes, it can be bundled into the same programme with one size chart and batch reference."),
+            ("What goes on the spec sheet?",
+             "Room count, sizes, rotation par, colourway and any marking; construction and dimensions are confirmed on the formal quote.")
         ]
     },
     "reference": {
@@ -92,9 +103,12 @@ TEMPLATES = {
               "Samples are quoted per style so the cloth and finish can be checked before production."])
         ],
         "faq": [
-            ("What does the MOQ cover?", "The minimum quantity per item; programmes can bundle categories into one run, with the final MOQ on the formal quote."),
-            ("What is a batch reference?", "The lot and colourway record a delivery came from, so a repeat order can match the first lot."),
-            ("Where are the final terms confirmed?", "Construction, lead time, Incoterms and payment terms are written into the formal quote per shipment.")
+            ("What does the MOQ cover?",
+             "The minimum quantity per item; programmes can bundle categories into one run, with the final MOQ on the formal quote."),
+            ("What is a batch reference?",
+             "The lot and colourway record a delivery came from, so a repeat order can match the first lot."),
+            ("Where are the final terms confirmed?",
+             "Construction, lead time, Incoterms and payment terms are written into the formal quote per shipment.")
         ]
     }
 }

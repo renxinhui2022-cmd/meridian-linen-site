@@ -137,7 +137,14 @@ def head_html(art):
     faq = art.get("faq", [])
     graph = [
         {"@type": "Organization", "@id": "#org", "name": SITE_NAME,
-         "url": DOMAIN + "/", "email": "sales@meridianlinens.com"},
+         "url": DOMAIN + "/", "email": "sales@meridianlinens.com",
+         "address": {"@type": "PostalAddress", "addressLocality": "Nantong",
+                     "addressRegion": "Jiangsu", "addressCountry": "CN"},
+         "contactPoint": {"@type": "ContactPoint", "contactType": "sales",
+                          "telephone": "+86 13437285164",
+                          "email": "sales@meridianlinens.com",
+                          "availableLanguage": ["English"]},
+         "description": "Trade-only supplier of made-to-measure hotel bed and bath linen. MOQ 100 pieces per item, DDP to EU, UK, US, AU and UAE."},
         {"@type": "WebSite", "@id": "#site", "publisher": {"@id": "#org"},
          "name": "Meridian", "url": DOMAIN + "/"},
         {"@type": "WebPage", "@id": "#page", "url": url,
