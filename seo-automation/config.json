@@ -1,13 +1,30 @@
 {
   "site_url": "https://meridianlinens.com/",
   "primary_domain": "https://meridianlinens.com/",
+  "proxy": "http://127.0.0.1:7890",
+  "local_site": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-09\\new-chat\\meridian-site",
+  "local_index": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-09\\new-chat\\meridian-site\\index.html",
+  "dist_site": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-09\\new-chat\\dist-site",
   "ga_measurement_id": "G-ZGZ89KDD98",
+  "expected_routes": [
+    "#/",
+    "#/collections",
+    "#/bespoke",
+    "#/trade",
+    "#/builder",
+    "#/quote",
+    "#/journal",
+    "#/hotels",
+    "#/bandb",
+    "#/apartments"
+  ],
   "health": {
     "http_timeout_sec": 15,
     "title_min_len": 30,
     "title_max_len": 70,
     "description_min_len": 70,
     "description_max_len": 170,
+    "warn_feishu_domain": "feishu.cn",
     "forbidden_terms": ["priceCurrency", "woven and embroidered in Nantong"]
   },
   "draft": {
