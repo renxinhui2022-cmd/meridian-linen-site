@@ -1,0 +1,95 @@
+{
+  "note": "长尾词内容队列。状态机：draft=待起草，drafted=草稿已生成待人工核对，published=已上站，skip=暂不做。草稿只存本地 drafts/，核对后再上站，不自动发布。",
+  "keywords": [
+    {
+      "id": "kw-how-choose-sheets",
+      "kw": "how to choose hotel sheets for a boutique property",
+      "group": "decision",
+      "status": "drafted",
+      "priority": "high",
+      "topic": "采购决策：如何按房型、翻台率、洗衣方式选酒店床单",
+      "note": "串联纱支、织物、纤维、方案；数值留待核对，不写死克重/价格。"
+    },
+    {
+      "id": "kw-supplier-china",
+      "kw": "hotel linen supplier China wholesale",
+      "group": "decision",
+      "status": "drafted",
+      "priority": "high",
+      "topic": "采购决策：从中国采购酒店布草的流程、条款与核验清单",
+      "note": "口径为 sourcing/embroidery from Nantong；不自称自有织造；不写认证编号。"
+    },
+    {
+      "id": "kw-boutique-linen",
+      "kw": "boutique hotel linen wholesale",
+      "group": "segment",
+      "status": "drafted",
+      "priority": "high",
+      "topic": "客群：精品酒店布草配套（床品+毛巾+浴袍+刺绣）",
+      "note": "对齐 hotels 场景页；突出批发起订与整房配套。"
+    },
+    {
+      "id": "kw-bandb",
+      "kw": "B&B bedding wholesale",
+      "group": "segment",
+      "status": "drafted",
+      "priority": "medium",
+      "topic": "客群：民宿/B&B 床品批发配套与起订量",
+      "note": "对齐 bandb；小批量、可混批口径以正式报价为准。"
+    },
+    {
+      "id": "kw-serviced-apartment",
+      "kw": "serviced apartment linen supply",
+      "group": "segment",
+      "status": "drafted",
+      "priority": "medium",
+      "topic": "客群：服务式公寓长租布草配置与换洗周期",
+      "note": "对齐 apartments；par 级与重复采购思路。"
+    },
+    {
+      "id": "kw-waffle-robe",
+      "kw": "waffle bath robe supplier wholesale",
+      "group": "category",
+      "status": "drafted",
+      "priority": "medium",
+      "topic": "配件：华夫格浴袍批发规格、刺绣与起订",
+      "note": "克重/尺码区间待供货确认；仅写可定制刺绣与起订 100 件口径。"
+    },
+    {
+      "id": "kw-duvet-protector",
+      "kw": "duvet protector wholesale hotel",
+      "group": "category",
+      "status": "draft",
+      "priority": "medium",
+      "topic": "配件：被套/被芯保护套批发与面料说明",
+      "note": "防水/填充口径待核对；不写防水性能承诺。"
+    },
+    {
+      "id": "kw-white-label-towels",
+      "kw": "white label hotel towels with logo",
+      "group": "category",
+      "status": "draft",
+      "priority": "medium",
+      "topic": "配件：白牌毛巾加绣品牌/酒店标志",
+      "note": "对齐毛巾与刺绣；绣线颜色/绣位以正式报价为准。"
+    },
+    {
+      "id": "kw-by-pallet",
+      "kw": "hotel linen by the pallet",
+      "group": "segment",
+      "status": "draft",
+      "priority": "low",
+      "topic": "采购方式：托盘/整柜批量采购与运费合并",
+      "note": "对齐已核实货代口径海运最低 $300/票；体积重 200 kg/m³。"
+    },
+    {
+      "id": "kw-pillow-wholesale",
+      "kw": "hotel pillow wholesale",
+      "group": "category",
+      "status": "skip",
+      "priority": "low",
+      "topic": "配件：酒店枕芯批发（填充材质待供货确认后再做）",
+      "note": "填充料/回弹性无取证，暂不生成草稿。"
+    }
+  ]
+}
