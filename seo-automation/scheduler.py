@@ -3,9 +3,10 @@
 Lightweight SEO daily scheduler (no elevated rights, reuses the startup vbs channel).
 Checks every 60s; once past the daily run hour and not yet successful today, runs in order:
   1) seo_health.py         site health check
-  2) auto_draft_articles.py  turn eligible keywords into ready article drafts
-  3) draft_journal.py      manual skeleton drafts for reference
-  4) publish_articles.py --deploy  gate, render and publish approved drafts
+  2) gsc_report.py         read back GSC query data (safe skip without credentials)
+  3) auto_draft_articles.py  turn eligible keywords into ready article drafts
+  4) draft_journal.py      manual skeleton drafts for reference
+  5) publish_articles.py --deploy  gate, render and publish approved drafts
 No external links, no mailing. Repeated launches are blocked by the lock file.
 """
 import json
@@ -93,13 +94,15 @@ def main():
                 log(f"daily run {today}")
                 hc, ho = run_step("seo_health.py")
                 log(f"health exit={hc}")
+                gc, go = run_step("gsc_report.py")
+                log(f"gsc exit={gc}")
                 ac, ao = run_step("auto_draft_articles.py")
                 log(f"auto-draft exit={ac}")
                 dc, do = run_step("draft_journal.py")
                 log(f"draft exit={dc}")
                 pc, po = run_step("publish_articles.py", ["--deploy"])
                 log(f"publish exit={pc}")
-                save_state({"last_ok": today, "health_exit": hc,
+                save_state({"last_ok": today, "health_exit": hc, "gsc_exit": gc,
                             "auto_exit": ac, "draft_exit": dc, "publish_exit": pc,
                             "at": now.isoformat(timespec="seconds")})
             time.sleep(POLL_SEC)
