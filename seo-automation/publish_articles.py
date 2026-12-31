@@ -65,9 +65,11 @@ RELATED_GROUPS = {
     "segment": ["boutique-hotel-linen-programme", "bandb-linen-wholesale",
                 "serviced-apartment-linen", "resort-villa-linen-programme"],
     "category": ["choose-boutique-hotel-sheets", "hotel-towels-buying-guide",
-                 "hotel-duvet-protector-wholesale", "white-label-hotel-towels-logo"],
+                 "hotel-duvet-protector-wholesale", "white-label-hotel-towels-logo",
+                 "hotel-bed-linen-sets-wholesale"],
     "method": ["hotel-linen-by-pallet", "hotel-linen-rotation-laundry-par",
-               "sourcing-hotel-linen-china", "wholesale-hotel-linen-terms"],
+               "sourcing-hotel-linen-china", "wholesale-hotel-linen-terms",
+               "planning-a-hotel-linen-programme", "dye-lot-colour-consistency"],
 }
 
 
