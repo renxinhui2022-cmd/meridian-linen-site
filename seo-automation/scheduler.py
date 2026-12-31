@@ -91,16 +91,19 @@ def main():
                 log(f"触发每日巡检 {today}")
                 hc, ho = run_step("seo_health.py")
                 log(f"health exit={hc}")
+                dc_deep, do_deep = run_step(str((BASE.parent / "tools" / "audit_seo_deep.py").relative_to(BASE)))
+                log(f"deep-audit exit={dc_deep}")
                 gc, go = run_step("gsc_report.py")
                 log(f"gsc exit={gc}")
                 ac, ao = run_step("auto_draft_articles.py")
                 log(f"auto-draft exit={ac}")
-                dc, do = run_step("draft_journal.py")
-                log(f"draft exit={dc}")
+                dj, dj_out = run_step("draft_journal.py")
+                log(f"draft exit={dj}")
                 pc, po = run_step("publish_articles.py", ["--deploy"])
                 log(f"publish exit={pc}")
-                save_state({"last_ok": today, "health_exit": hc, "gsc_exit": gc,
-                            "auto_exit": ac, "draft_exit": dc, "publish_exit": pc,
+                save_state({"last_ok": today, "health_exit": hc, "deep_exit": dc_deep,
+                            "gsc_exit": gc, "auto_exit": ac, "draft_exit": dj,
+                            "publish_exit": pc,
                             "at": now.isoformat(timespec="seconds")})
             time.sleep(POLL_SEC)
     finally:
