@@ -1,0 +1,18 @@
+{
+  "site_url": "https://meridianlinens.com/",
+  "primary_domain": "https://meridianlinens.com/",
+  "ga_measurement_id": "G-ZGZ89KDD98",
+  "health": {
+    "http_timeout_sec": 15,
+    "title_min_len": 30,
+    "title_max_len": 70,
+    "description_min_len": 70,
+    "description_max_len": 170,
+    "forbidden_terms": ["priceCurrency", "woven and embroidered in Nantong"]
+  },
+  "draft": {
+    "max_per_run": 2,
+    "drafts_dir": "drafts",
+    "keywords_file": "keywords.json"
+  }
+}
