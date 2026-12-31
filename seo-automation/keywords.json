@@ -135,6 +135,42 @@
       "priority": "medium",
       "topic": "参考：批次/色差与床浴同批次配套",
       "note": "batch reference 通用解释；最终条款以正式报价为准。"
+    },
+    {
+      "id": "kw-chain-groups",
+      "kw": "hotel chains and multi-property linen programme",
+      "group": "segment",
+      "status": "published",
+      "priority": "medium",
+      "topic": "场景：连锁/多物业集团统一规格与合并开票",
+      "note": "一个 account、一份 spec、跨站点补货一致；不写价格/认证。"
+    },
+    {
+      "id": "kw-bath-mats",
+      "kw": "hotel bath mats and bath rugs wholesale",
+      "group": "category",
+      "status": "published",
+      "priority": "medium",
+      "topic": "品类：浴室地垫/浴垫与毛巾配套",
+      "note": "通用配套与轮换方法论；尺寸克重以正式报价为准。"
+    },
+    {
+      "id": "kw-sheet-sizes",
+      "kw": "hotel sheet sizes and mattress depth",
+      "group": "decision",
+      "status": "published",
+      "priority": "medium",
+      "topic": "选型：床单尺寸与床垫深度适配",
+      "note": "测量与尺码清单；不写死规格数值。"
+    },
+    {
+      "id": "kw-quote-checklist",
+      "kw": "requesting a hotel linen quote",
+      "group": "decision",
+      "status": "published",
+      "priority": "high",
+      "topic": "决策：询价单应包含的信息清单",
+      "note": "房量/尺码/轮换/洗衣/颜色/目的地；条款以正式报价为准。"
     }
   ]
 }

@@ -63,13 +63,15 @@ WARN_RULES = [
 # 相关文章分组：用于成文页 Related guides 内链（同组优先，跨组补足）
 RELATED_GROUPS = {
     "segment": ["boutique-hotel-linen-programme", "bandb-linen-wholesale",
-                "serviced-apartment-linen", "resort-villa-linen-programme"],
+                "serviced-apartment-linen", "resort-villa-linen-programme",
+                "hotel-chains-multi-property-linen"],
     "category": ["choose-boutique-hotel-sheets", "hotel-towels-buying-guide",
                  "hotel-duvet-protector-wholesale", "white-label-hotel-towels-logo",
-                 "hotel-bed-linen-sets-wholesale"],
+                 "hotel-bed-linen-sets-wholesale", "hotel-bath-mats-rugs"],
     "method": ["hotel-linen-by-pallet", "hotel-linen-rotation-laundry-par",
                "sourcing-hotel-linen-china", "wholesale-hotel-linen-terms",
-               "planning-a-hotel-linen-programme", "dye-lot-colour-consistency"],
+               "planning-a-hotel-linen-programme", "dye-lot-colour-consistency",
+               "hotel-sheet-sizes-mattress-depth", "hotel-linen-quote-request-checklist"],
 }
 
 

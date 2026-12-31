@@ -1,0 +1,57 @@
+{
+  "slug": "hotel-linen-quote-request-checklist",
+  "title": "Requesting a Hotel Linen Quote: What to Include",
+  "desc": "The brief to send a linen supplier: room count, bed sizes, per-room pieces, laundry arrangement, colourway, crest and destination, so quotes are compared on one basis.",
+  "kw": "hotel linen quote request, linen sourcing checklist, hotel bedding enquiry, trade linen brief, procurement quote list",
+  "kick": "Buying decision",
+  "status": "published",
+  "sections": [
+    {
+      "h": "Room and bed facts",
+      "paras": [
+        "Start with the number of rooms, bed types and mattress depths per room, and any long-stay or poolside usage. These drive the quantities and rotation a property actually needs, not the cheapest item on the list.",
+        "A short, fixed brief makes comparing trade quotes straightforward."
+      ]
+    },
+    {
+      "h": "Per-room pieces and rotation",
+      "paras": [
+        "List what each room carries: fitted sheet, duvet cover, pillowcases, towels and any accessories. Note the rotation par and whether sets are in use, in the wash or in reserve.",
+        "Construction, finished dimensions and lead times are confirmed on the formal quote; keep unconfirmed figures out of the brief."
+      ]
+    },
+    {
+      "h": "Laundry, colourway and marking",
+      "paras": [
+        "State whether laundry is in-house or outsourced and what bleach or drying practice you use, so the construction is matched to the real cycle. Record any colourway, crest or embroidery required.",
+        "One spec sheet per category keeps later repeat orders matched to the first delivery."
+      ]
+    },
+    {
+      "h": "Samples and freight",
+      "paras": [
+        "Ask for swatches and a finished sample where needed; sample cost and courier are quoted per style. Note the destination market so freight and duty can be listed as separate lines on the quote.",
+        "Consolidated sea and air freight, minimum charges and lead times are confirmed against your programme and current freight in the formal quote."
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "What information speeds up a quote?",
+      "Room count, bed sizes and mattress depths, per-room pieces, laundry arrangement, colourway or crest, and destination; these let suppliers price on one comparable basis."
+    ],
+    [
+      "Can I send a room list?",
+      "Yes, list room types and sizes per property; one spec sheet per category keeps the programme and later top-ups consistent."
+    ],
+    [
+      "Are samples quoted separately?",
+      "A colour swatch shows hand and shade; a finished sample shows size, construction and crest finish. Sample cost and courier are quoted per style."
+    ],
+    [
+      "What terms are confirmed in writing?",
+      "Construction, finished dimensions, batch reference, lead time, freight and payment terms are agreed in writing on the formal quote per shipment."
+    ]
+  ],
+  "published_at": "2026-12-31T15:41:36+00:00"
+}
