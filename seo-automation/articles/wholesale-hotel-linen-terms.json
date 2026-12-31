@@ -1,0 +1,56 @@
+{
+  "slug": "wholesale-hotel-linen-terms",
+  "title": "Wholesale Hotel Linen Terms: A Plain-Language Glossary for Buyers",
+  "desc": "Wholesale linen terms: MOQ, sample, lead time, Incoterms, par level and batch reference, so buyers compare programmes on the same basis.",
+  "kw": "wholesale linen terms explained, hotel linen glossary, MOQ bedding wholesale, Incoterms linen order, hotel linen buying terms",
+  "kick": "Reference",
+  "status": "published",
+  "sections": [
+    {
+      "h": "Order quantity and how programmes are bundled",
+      "paras": [
+        "The minimum order, or MOQ, is the smallest quantity a supplier will produce for a given item or programme. Trade programmes often group categories into one scheduled run so bedding, towels and related pieces share a production lot and a single shipment. Bundling keeps batches matched and reduces repeat freight entries.",
+        "When comparing suppliers, name the categories and per-item quantities up front; a programme that mixes groups may stage differently from a single-item order, and the MOQ and bundling terms are confirmed on the formal quote."
+      ]
+    },
+    {
+      "h": "Samples, swatches and checking before bulk",
+      "paras": [
+        "A colour swatch shows the shade and basic hand, while a finished sample shows the actual size, construction and any embroidery or crest finish at scale. Samples let a buyer verify the cloth and fit before bulk production, and sample cost and courier are usually quoted per style.",
+        "Keep the sample reference with the spec sheet so the bulk lot is checked against the same piece that was approved. This avoids a gap between what was inspected and what arrives in the shipment."
+      ]
+    },
+    {
+      "h": "Lead time, freight and trade terms",
+      "paras": [
+        "Lead time covers production of the run, consolidation of categories and preparation for shipment; transit time depends on the destination market and the freight method. Incoterms set out who handles freight, insurance and customs at each stage, and should be agreed in writing per shipment rather than assumed from a catalogue.",
+        "Consolidated sea and air freight are quoted against volume, dimensions and destination; the rate and minimum charge are confirmed on the formal quote together with payment terms and the scheduled lead time."
+      ]
+    },
+    {
+      "h": "Par level, batch and repeat order",
+      "paras": [
+        "A par level is the working stock kept across use, wash and reserve for each category. A batch or dye reference records the lot a delivery came from, so a later top-up can be matched to the first lot. Recording the construction, colourway and reference on one spec sheet keeps repeat orders consistent.",
+        "When requesting a programme, list room count, categories, rotation par, destination, any colourway or crest, and a target window. Construction and finished dimensions are confirmed against the formal quote."
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "What does MOQ mean for a linen order?",
+      "The minimum order quantity per item; trade programmes can bundle categories into one scheduled run, with the final MOQ confirmed on the formal quote."
+    ],
+    [
+      "What is the difference between a swatch and a sample?",
+      "A swatch shows shade and hand; a finished sample shows size, construction and crest finish at actual scale. Sample cost and courier are quoted per style."
+    ],
+    [
+      "What is included in the lead time?",
+      "Production of the run, consolidation and shipment preparation, plus transit to the destination; timing and Incoterms are written into the quote per shipment."
+    ],
+    [
+      "What is a batch reference?",
+      "A record of the lot and colourway a delivery came from, so a repeat order can be matched to the first delivery and keep the programme consistent."
+    ]
+  ]
+}
