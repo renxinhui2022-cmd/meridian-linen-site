@@ -1,0 +1,23 @@
+# Local secrets never committed
+.local-secrets/
+*.env
+github.env
+
+# Python cache / build artifacts
+__pycache__/
+*.pyc
+*.exe
+
+# Radar runtime data (regenerated locally; do not back up mail queues / leads)
+radar/config.json
+radar/mail_queue.json
+radar/mail_config.json
+radar/mail_sheets_payload.json
+radar/mail_styles_payload.json
+radar/radar_leads_read.json
+radar/radar_style_read.json
+radar/mail_build_summary.json
+radar/data/
+radar/logs/
+radar/out/
+radar/runtime/

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "采购雷达 · Gmail 开发信",
+  "version": "1.1.0",
+  "description": "复用当前 Chrome 的 Gmail 登录状态，低速发送开发信、读取客户回信并回到原会话多轮沟通；仅处理程序创建的标签页。",
+  "permissions": ["tabs", "alarms", "storage"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "http://127.0.0.1:8778/*"
+  ],
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{
+    "matches": ["https://mail.google.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_title": "Gmail 开发信",
+    "default_popup": "popup.html"
+  }
+}

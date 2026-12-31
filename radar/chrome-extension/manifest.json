@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "采购雷达 · 自动找渠道买家",
+  "version": "1.0.0",
+  "description": "后台低速搜索家纺布草、酒店用品、玻璃膜和工业锅炉渠道商，结果仅发送到本机采购雷达。",
+  "permissions": ["tabs", "alarms", "storage"],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://www.google.com.hk/*",
+    "http://127.0.0.1:8777/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://www.google.com/search*", "https://www.google.com.hk/search*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "action": {
+    "default_title": "采购雷达",
+    "default_popup": "popup.html"
+  }
+}
