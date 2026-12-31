@@ -1,5 +1,5 @@
 {
-  "note": "Long-tail content queue. States: draft=to draft, drafted=skeleton pending review, published=live, skip=hold. Drafts stay local; only reviewed entries go live.",
+  "note": "长尾词内容队列。状态机：draft=待起草，drafted=草稿已生成待人工核对，published=已上站，skip=暂不做。草稿只存本地 drafts/，核对后再上站，不自动发布。",
   "keywords": [
     {
       "id": "kw-how-choose-sheets",
@@ -7,8 +7,8 @@
       "group": "decision",
       "status": "published",
       "priority": "high",
-      "topic": "Buying decision: choose sheets by room type, turnover and laundry",
-      "note": "Ties fabric/weave/fibre/programme; figures left pending, no fixed GSM or price."
+      "topic": "采购决策：如何按房型、翻台率、洗衣方式选酒店床单",
+      "note": "串联 j1 纱支、j2 织物、j3 纤维、j10 方案；数值留待核对，不写死克重/价格。"
     },
     {
       "id": "kw-supplier-china",
@@ -16,8 +16,8 @@
       "group": "decision",
       "status": "published",
       "priority": "high",
-      "topic": "Buying decision: process, terms and checklist sourcing hotel linen from China",
-      "note": "Sourcing/embroidery from Nantong; not claiming own mill; no cert numbers."
+      "topic": "采购决策：从中国采购酒店布草的流程、条款与核验清单",
+      "note": "口径为 sourcing/embroidery from Nantong；不自称自有织造；不写认证编号。"
     },
     {
       "id": "kw-boutique-linen",
@@ -25,8 +25,8 @@
       "group": "segment",
       "status": "published",
       "priority": "high",
-      "topic": "Segment: boutique hotel linen programme (bedding, towels, robes, embroidery)",
-      "note": "Aligns with hotels scenario page; trade MOQ and whole-room programme."
+      "topic": "客群：精品酒店布草配套（床品+毛巾+浴袍+刺绣）",
+      "note": "对齐 #/hotels 场景页；突出批发起订与整房配套。"
     },
     {
       "id": "kw-bandb",
@@ -34,8 +34,8 @@
       "group": "segment",
       "status": "published",
       "priority": "medium",
-      "topic": "Segment: B&B bedding programme and MOQ",
-      "note": "Aligns with bandb; small-batch/mixed-batch terms on formal quote."
+      "topic": "客群：民宿/B&B 床品批发配套与起订量",
+      "note": "对齐 #/bandb；小批量、可混批口径以正式报价为准。"
     },
     {
       "id": "kw-serviced-apartment",
@@ -43,8 +43,8 @@
       "group": "segment",
       "status": "published",
       "priority": "medium",
-      "topic": "Segment: serviced apartment linen setup and change cycle",
-      "note": "Aligns with apartments; par level and repeat purchase."
+      "topic": "客群：服务式公寓长租布草配置与换洗周期",
+      "note": "对齐 #/apartments；par 级与重复采购思路。"
     },
     {
       "id": "kw-waffle-robe",
@@ -52,8 +52,8 @@
       "group": "category",
       "status": "skip",
       "priority": "medium",
-      "topic": "Accessory: waffle robe wholesale specs, embroidery and MOQ",
-      "note": "Weight/size range pending supply; only embroidery and 100-piece MOQ stated."
+      "topic": "配件：华夫格浴袍批发规格、刺绣与起订",
+      "note": "克重/尺码区间待供货确认；仅写可定制刺绣与起订 100 件口径。"
     },
     {
       "id": "kw-duvet-protector",
@@ -61,8 +61,8 @@
       "group": "category",
       "status": "published",
       "priority": "medium",
-      "topic": "Accessory: duvet/pillow protector wholesale and fabric notes",
-      "note": "Waterproof/filling pending; no waterproof performance claim."
+      "topic": "配件：被套/被芯保护套批发与面料说明",
+      "note": "防水/填充口径待核对；不写防水性能承诺。"
     },
     {
       "id": "kw-white-label-towels",
@@ -70,8 +70,8 @@
       "group": "category",
       "status": "published",
       "priority": "medium",
-      "topic": "Accessory: white-label towels with brand/hotel crest embroidery",
-      "note": "Aligns with towels and embroidery; thread/position on formal quote."
+      "topic": "配件：白牌毛巾加绣品牌/酒店标志",
+      "note": "对齐 j7 毛巾与刺绣；绣线颜色/绣位以正式报价为准。"
     },
     {
       "id": "kw-by-pallet",
@@ -79,8 +79,8 @@
       "group": "segment",
       "status": "published",
       "priority": "low",
-      "topic": "Ordering: pallet/container bulk and consolidated freight",
-      "note": "Verified freight: sea freight min charge per shipment; volumetric 200 kg/m3."
+      "topic": "采购方式：托盘/整柜批量采购与运费合并",
+      "note": "对齐已核实货代口径 $3.20/kg 海运、最低 $300/票；体积重 200 kg/m³。"
     },
     {
       "id": "kw-pillow-wholesale",
@@ -88,8 +88,8 @@
       "group": "category",
       "status": "skip",
       "priority": "low",
-      "topic": "Accessory: hotel pillow wholesale (filling pending supply confirmation)",
-      "note": "Filling/loft unverified; no draft yet."
+      "topic": "配件：酒店枕芯批发（填充材质待供货确认后再做）",
+      "note": "填充料/回弹性无取证，暂不生成草稿。"
     },
     {
       "id": "kw-linen-rotation",
@@ -97,8 +97,8 @@
       "group": "operations",
       "status": "published",
       "priority": "medium",
-      "topic": "Operations: bedding/towel rotation par and replenishment cadence",
-      "note": "Generic rotation methodology; no fixed figures."
+      "topic": "运营：床品毛巾轮换 par 级与补货节奏",
+      "note": "通用轮换方法论；不写死规格数值。"
     },
     {
       "id": "kw-wholesale-terms",
@@ -106,8 +106,35 @@
       "group": "reference",
       "status": "published",
       "priority": "medium",
-      "topic": "Reference: wholesale terms and clauses explained",
-      "note": "MOQ/sample/Incoterms/batch generic explanation; final terms on formal quote."
+      "topic": "参考：批发术语与条款科普",
+      "note": "MOQ/sample/Incoterms/batch 通用解释；最终条款以正式报价为准。"
+    },
+    {
+      "id": "kw-bed-sets-wholesale",
+      "kw": "hotel bed linen sets wholesale",
+      "group": "category",
+      "status": "published",
+      "priority": "medium",
+      "topic": "套件：酒店床品套件构成、房型尺码与重复补货",
+      "note": "通用套件方法论；不写死规格/价格/认证。"
+    },
+    {
+      "id": "kw-programme-planning",
+      "kw": "how to plan a hotel linen programme",
+      "group": "decision",
+      "status": "published",
+      "priority": "high",
+      "topic": "决策：按房量、翻台、轮换规划布草方案",
+      "note": "通用采购清单；spec sheet 与同批次补货口径。"
+    },
+    {
+      "id": "kw-dye-lot-consistency",
+      "kw": "dye lot colour consistency hotel linen",
+      "group": "reference",
+      "status": "published",
+      "priority": "medium",
+      "topic": "参考：批次/色差与床浴同批次配套",
+      "note": "batch reference 通用解释；最终条款以正式报价为准。"
     }
   ]
 }
