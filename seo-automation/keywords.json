@@ -651,6 +651,90 @@
       "note": "单证以货代与报价为准。",
       "status": "draft",
       "auto_eligible": true
+    },
+    {
+      "id": "kw-public-tender",
+      "kw": "public tender and framework agreement hotel linen supply",
+      "group": "decision",
+      "priority": "high",
+      "title": "Public Tender and Framework Agreement Linen Supply",
+      "desc": "How a buyer prepares specs, lots and quantities for a tender or framework agreement; criteria and lead times confirmed per formal quote.",
+      "topic": "决策：公开招标与框架协议采购",
+      "note": "对应 UNOPS/各国招标线索；不承诺中标。",
+      "status": "draft",
+      "auto_eligible": true
+    },
+    {
+      "id": "kw-africa-hospitality",
+      "kw": "hospitality linen for African hotel buyers",
+      "group": "segment",
+      "priority": "medium",
+      "title": "Hospitality Linen for African Hotel Buyers",
+      "desc": "Bedding and towel programmes for East, West and Southern African markets; sizes, colourways and freight planned before a formal quote.",
+      "topic": "地域：非洲酒店布草配套",
+      "note": "地域为大类；不写本地仓与认证。",
+      "status": "draft",
+      "auto_eligible": true
+    },
+    {
+      "id": "kw-south-asia",
+      "kw": "hotel linen buyers in South Asia",
+      "group": "segment",
+      "priority": "medium",
+      "title": "Hotel Linen Buyers in South Asian Markets",
+      "desc": "What South Asian hospitality buyers compare when sourcing sheets, duvets and towels: sizes, samples, par and shipment terms; specifics on the quote.",
+      "topic": "地域：南亚采购商选型",
+      "note": "尺码与条款留报价。",
+      "status": "draft",
+      "auto_eligible": true
+    },
+    {
+      "id": "kw-cruise-liner",
+      "kw": "linen for cruise ships and onboard hospitality",
+      "group": "segment",
+      "priority": "low",
+      "title": "Linen for Cruise Ships and Onboard Hospitality",
+      "desc": "Uniform bedding and towel programmes for cabins and public areas, with matched spares for high turnover; cabin sizes and finish confirmed on the quote.",
+      "topic": "客群：邮轮与船上布草",
+      "note": "船上尺码特殊；通用配套思路。",
+      "status": "draft",
+      "auto_eligible": true
+    },
+    {
+      "id": "kw-oceania",
+      "kw": "hospitality linen for Oceania and Pacific island hotels",
+      "group": "segment",
+      "priority": "low",
+      "title": "Hospitality Linen for Oceania and Pacific Island Hotels",
+      "desc": "Programmes for island resorts and coastal properties across Oceania; sizes, colourways, spare par and export freight arranged before a formal quote.",
+      "topic": "地域：大洋洲与太平洋海岛酒店",
+      "note": "海岛运输周期长；不写本地仓。",
+      "status": "draft",
+      "auto_eligible": true
+    },
+    {
+      "id": "kw-delivery-inspection",
+      "kw": "checking received hotel linen against the order spec",
+      "group": "decision",
+      "priority": "high",
+      "title": "Checking Received Hotel Linen Against the Order Spec",
+      "desc": "A plain-language intake checklist for verifying counts, sizes, colours and finish against the order and sample; shortfalls raised before acceptance.",
+      "topic": "决策：到货验收与规格核对",
+      "note": "验收口径；不写供应商承诺。",
+      "status": "draft",
+      "auto_eligible": true
+    },
+    {
+      "id": "kw-durable-heavy-use",
+      "kw": "choosing durable hotel linen for heavy daily use",
+      "group": "reference",
+      "priority": "medium",
+      "title": "Choosing Durable Hotel Linen for Heavy Daily Use",
+      "desc": "How buyers read construction, finish and wear notes for high-turnover properties; service depends on laundering and is confirmed per item on the quote.",
+      "topic": "知识：重使用场景的耐用性判断",
+      "note": "不承诺耐磨年限/抗菌；以实测为准。",
+      "status": "draft",
+      "auto_eligible": true
     }
   ]
 }
