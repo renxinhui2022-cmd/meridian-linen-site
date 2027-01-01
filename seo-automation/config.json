@@ -26,7 +26,7 @@
     "description_min_len": 70,
     "description_max_len": 170,
     "warn_feishu_domain": "feishu.cn",
-    "forbidden_terms": ["priceCurrency", "woven and embroidered in Nantong"]
+    "forbidden_terms": ["priceCurrency", "woven and embroidered in Nantong", "mill-direct", "mill direct", "our mill", "mill owner", "factory direct"]
   },
   "draft": {
     "max_per_run": 2,

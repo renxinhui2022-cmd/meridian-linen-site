@@ -141,9 +141,10 @@ def scan_local_page(fp):
     if GA_ID and GA_ID not in html:
         add("error", "ga-missing", f"{tag} 未发现 GA 测量 ID {GA_ID}")
 
-    # 禁用/未核实口径扫描
+    # 禁用/未核实口径扫描（大小写不敏感）
+    _html_lower = html.lower()
     for bad in H["forbidden_terms"]:
-        if bad in html:
+        if bad.lower() in _html_lower:
             add("error", "forbidden-term", f"{tag} 残留未核实/禁用口径：{bad}")
     if H["warn_feishu_domain"] in html:
         add("error", "external-feishu", f"{tag} 仍引用飞书 CDN（海外访问风险）")

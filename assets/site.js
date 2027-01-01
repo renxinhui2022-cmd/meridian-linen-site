@@ -401,6 +401,7 @@ if(form) form.addEventListener("submit",e=>{
     "Interest: " + (ints||"-"),
     "", "Notes:", f.notes.value || "-"
   ].join("\n");
+  if(window.gtag){ gtag('event','generate_lead',{method:'quote_form', property_type:f.type.value, suites:f.rooms.value||'unknown', interest:ints||'-'}); }
   const url = "mailto:sales@meridianlinens.com?subject=" +
     encodeURIComponent("Quote request — " + (f.property.value||f.name.value||"new property")) +
     "&body=" + encodeURIComponent(body);
