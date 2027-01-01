@@ -1,0 +1,46 @@
+{
+  "slug": "importing-hotel-linen-payment-and-shipment-terms",
+  "title": "Importing Hotel Linen: Payment and Shipment Terms",
+  "desc": "Importing hospitality linen: deposit, balance, Incoterms and freight agreed in writing; shipment terms on the formal quote.",
+  "kw": "importing hotel linen payment and shipment terms",
+  "kick": "Reference",
+  "status": "published",
+  "sections": [
+    {
+      "h": "What the term means",
+      "paras": [
+        "The term describes a standard part of a wholesale textile programme, and understanding it lets buyers compare trade offers on the same basis. It covers how the order is staged, checked or shipped.",
+        "Each supplier may phrase terms slightly differently, so the operative definition should be confirmed in the formal quote rather than assumed."
+      ]
+    },
+    {
+      "h": "How it applies to a linen order",
+      "paras": [
+        "Terms interact across the order: minimum quantities, samples, lead time and freight are agreed together rather than read in isolation. Keeping one spec sheet and batch reference makes later stages easier to reconcile.",
+        "The operative construction, dimensions and Incoterms are written into the quote per shipment."
+      ]
+    },
+    {
+      "h": "What to confirm in writing",
+      "paras": [
+        "Before bulk, record the quantities, sample plan, expected lead time, destination and any crest or colourway. Payment terms and shipment terms are agreed in writing.",
+        "Samples are quoted per style so the cloth and finish can be checked before production."
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "What does the MOQ cover?",
+      "The minimum quantity per item; programmes can bundle categories into one run, with the final MOQ on the formal quote."
+    ],
+    [
+      "What is a batch reference?",
+      "The lot and colourway record a delivery came from, so a repeat order can match the first lot."
+    ],
+    [
+      "Where are the final terms confirmed?",
+      "Construction, lead time, Incoterms and payment terms are written into the formal quote per shipment."
+    ]
+  ],
+  "published_at": "2027-01-01T07:03:44+00:00"
+}

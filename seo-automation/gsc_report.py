@@ -7,20 +7,16 @@ Google Search Console (GSC) 搜索数据回读脚手架（零成本、零第三�
 不伪造指标。
 
 凭证边界（安全跳过，不报错退出）：
-  - 读取顺序：环境变量 GSC_TOKEN -> credentials/gsc_token.json（{"access_token": "..."}）；
-  - 两者都没有 -> status=skipped，留痕后退出 0，等待后续授权；
-  - 有 token 但接口返回 401/403/无法访问 -> status=auth_pending，退出 0 并记录原因；
-  - 只有拿到有效授权且接口返回 200，才写入 data/gsc_metrics.json。
-
-授权方式（后续二选一，均不产生费用）：
-  1) OAuth 桌面授权：在 Google Cloud 控制台为本机 OAuth 客户端跑一次授权，把
-     access_token / refresh_token 存入 credentials/gsc_token.json；
-  2) 服务账号：在 GSC 资源里加入服务账号邮箱，用其已签 JWT 换取 access_token 后写入。
+  - 凭证存 credentials/gsc_token.json（由 gsc_oauth.py 授权生成，含 access/refresh token）；
+  - 也兼容环境变量 GSC_TOKEN（裸 access token，单次有效，不续期）；
+  - access 过期时用 refresh_token 自动续期并回写文件；
+  - 无凭证 -> status=skipped；刷新失败/401/403 -> status=auth_pending，退出 0。
 脚本不内置任何 client secret 或 token，凭证文件不进版本库。
 """
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 import urllib.error
@@ -32,15 +28,16 @@ CFG = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
 SITE_URL = CFG["site_url"].rstrip("/")
 PROXY = CFG.get("proxy", "")
 CRED_DIR = BASE / "credentials"
+TOKEN_FILE = CRED_DIR / "gsc_token.json"
 DATA_DIR = BASE / "data"
 LOGS = BASE / "logs"
 DATA_DIR.mkdir(exist_ok=True)
 LOGS.mkdir(exist_ok=True)
 
-# GSC 站点标识：API 要求完整 siteUrl，路径编码后拼进 URL
 SITE_ID = urllib.parse.quote(SITE_URL + "/", safe="")
 API = ("https://www.googleapis.com/webmasters/v3/sites/"
        f"{SITE_ID}/searchAnalytics/query")
+TOKEN_URL = "https://oauth2.googleapis.com/token"
 DAYS = 28
 ROW_LIMIT = 500
 
@@ -52,20 +49,58 @@ def _opener():
     return urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
-def load_token():
+def load_creds():
+    """返回 dict：含 access_token，可选 refresh_token/client_id/client_secret/expires_at。"""
     env = os.environ.get("GSC_TOKEN", "").strip()
     if env:
-        return env
-    cred = CRED_DIR / "gsc_token.json"
-    if cred.exists():
+        return {"access_token": env}
+    if TOKEN_FILE.exists():
         try:
-            payload = json.loads(cred.read_text(encoding="utf-8"))
-            tok = payload.get("access_token") or payload.get("token")
-            if tok:
-                return tok
+            return json.loads(TOKEN_FILE.read_text(encoding="utf-8"))
         except Exception:
             return None
     return None
+
+
+def _save(creds):
+    TOKEN_FILE.write_text(json.dumps(creds, ensure_ascii=False, indent=2),
+                          encoding="utf-8")
+
+
+def refresh_access(creds):
+    """用 refresh_token 换发新 access_token；成功回写并返回新 dict，失败返回 None。"""
+    rt = creds.get("refresh_token")
+    cid, csec = creds.get("client_id"), creds.get("client_secret")
+    if not (rt and cid and csec):
+        return None
+    body = urllib.parse.urlencode({
+        "grant_type": "refresh_token",
+        "refresh_token": rt,
+        "client_id": cid,
+        "client_secret": csec,
+    }).encode()
+    req = urllib.request.Request(TOKEN_URL, data=body, method="POST",
+                                 headers={"Content-Type": "application/x-www-form-urlencoded"})
+    try:
+        with _opener().open(req, timeout=20) as r:
+            tok = json.loads(r.read().decode())
+        creds["access_token"] = tok["access_token"]
+        creds["expires_at"] = int(time.time()) + int(tok.get("expires_in", 3600)) - 60
+        _save(creds)
+        return creds
+    except Exception:
+        return None
+
+
+def valid_token(creds):
+    """返回可用 access token；过期则续期。无/失败返回 None。"""
+    if not creds:
+        return None
+    exp = creds.get("expires_at")
+    if exp and int(time.time()) < int(exp):
+        return creds["access_token"]
+    refreshed = refresh_access(creds)
+    return refreshed["access_token"] if refreshed else None
 
 
 def write_latest(status, note, rows=None, total=None):
@@ -114,16 +149,21 @@ def query(token):
 
 
 def main():
-    token = load_token()
+    creds = load_creds()
+    token = valid_token(creds)
     if not token:
-        write_latest("skipped", "未检测到 GSC 凭证（环境变量 GSC_TOKEN 或 credentials/gsc_token.json），等待授权后再回读。")
+        if creds and creds.get("refresh_token"):
+            write_latest("auth_pending", "refresh_token 续期失败，需重新运行 gsc_oauth.py 授权。")
+            print(json.dumps({"status": "auth_pending", "note": "refresh failed"}))
+            return 0
+        write_latest("skipped", "未检测到 GSC 凭证（gsc_token.json 或环境变量 GSC_TOKEN），等待授权后再回读。")
         print(json.dumps({"status": "skipped", "note": "no GSC credential"}, ensure_ascii=False))
         return 0
 
     try:
         resp = query(token)
     except urllib.error.HTTPError as e:
-        note = f"GSC 返回 HTTP {e.code}：授权不足或站点未授权服务账号/OAuth 客户端。"
+        note = f"GSC 返回 HTTP {e.code}：授权不足或站点未授权该 OAuth 客户端。"
         write_latest("auth_pending", note)
         print(json.dumps({"status": "auth_pending", "http": e.code}, ensure_ascii=False))
         return 0

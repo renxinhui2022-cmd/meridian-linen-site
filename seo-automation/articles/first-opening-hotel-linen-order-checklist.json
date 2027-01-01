@@ -1,0 +1,46 @@
+{
+  "slug": "first-opening-hotel-linen-order-checklist",
+  "title": "Checklist for a First-Opening Hotel Linen Order",
+  "desc": "First-order checklist for a new hotel: room count, quantities, rotation spares and colourway; specs and lead time on the quote.",
+  "kw": "first opening hotel linen order checklist",
+  "kick": "Buying decision",
+  "status": "published",
+  "sections": [
+    {
+      "h": "Start with the property's real requirements",
+      "paras": [
+        "A sound purchasing decision begins with the room count, turnover and laundry arrangement rather than the cheapest item in the list. Note how the property operates, what repeats each season, and what must stay matched across rooms before comparing suppliers.",
+        "The target keyword reflects what buyers compare when planning a programme; the useful answer is the criteria and checklist, not a single catalogue claim."
+      ]
+    },
+    {
+      "h": "Compare options on the same basis",
+      "paras": [
+        "Construction, hand, size and finish trade off against each other, and no single option suits every property. Keep the same comparison criteria across suppliers so the choice rests on the property's own laundry, rotation and colourway needs.",
+        "Leave unconfirmed construction and dimensions to the formal quote; samples and swatches are checked before bulk production."
+      ]
+    },
+    {
+      "h": "What to put on the request list",
+      "paras": [
+        "List room count, categories, per-room quantities, destination, any colourway or crest, and a target window. Construction, finished dimensions and lead times are confirmed on the formal quote.",
+        "One spec sheet per category keeps later repeat orders matched to the first delivery."
+      ]
+    }
+  ],
+  "faq": [
+    [
+      "What is the minimum order?",
+      "100 pieces per item for a trade programme, consolidated into a scheduled run; final terms are confirmed on the formal quote."
+    ],
+    [
+      "Can categories be bundled into one programme?",
+      "Yes, groups can be combined into one scheduled run to keep batches matched and freight consolidated, with sizes named on the spec sheet."
+    ],
+    [
+      "How is a repeat order kept matched?",
+      "A spec sheet records the construction, colourway and batch reference; replenishments reuse that sheet so later lots match the first delivery."
+    ]
+  ],
+  "published_at": "2027-01-01T07:03:44+00:00"
+}
