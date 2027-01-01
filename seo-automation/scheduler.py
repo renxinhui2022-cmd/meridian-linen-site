@@ -71,10 +71,17 @@ def save_state(d):
 
 
 def run_step(script, extra=None):
-    cmd = [PY, str(BASE / script)] + (extra or [])
-    p = subprocess.run(cmd, capture_output=True,
-                       text=True, encoding="utf-8", cwd=str(BASE))
-    return p.returncode, (p.stdout or "") + (p.stderr or "")
+    sp = Path(script)
+    target = sp if sp.is_absolute() else BASE / sp
+    cmd = [PY, str(target)] + (extra or [])
+    try:
+        p = subprocess.run(cmd, capture_output=True,
+                           text=True, encoding="utf-8", errors="replace",
+                           cwd=str(BASE))
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except Exception as e:
+        # 单步异常不得中断整个调度器：记录错误并继续后续步骤
+        return 999, f"run_step exception: {type(e).__name__}: {e}"
 
 
 def main():
@@ -91,7 +98,8 @@ def main():
                 log(f"触发每日巡检 {today}")
                 hc, ho = run_step("seo_health.py")
                 log(f"health exit={hc}")
-                dc_deep, do_deep = run_step(str((BASE.parent / "tools" / "audit_seo_deep.py").relative_to(BASE)))
+                deep_script = str(BASE.parent / "tools" / "audit_seo_deep.py")
+                dc_deep, do_deep = run_step(deep_script)
                 log(f"deep-audit exit={dc_deep}")
                 gc, go = run_step("gsc_report.py")
                 log(f"gsc exit={gc}")
