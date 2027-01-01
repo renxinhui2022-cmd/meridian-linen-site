@@ -27,6 +27,12 @@ CRED.mkdir(exist_ok=True)
 SECRET_FILE = CRED / "client_secret.json"
 TOKEN_FILE = CRED / "gsc_token.json"
 
+try:
+    CFG = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
+    PROXY = CFG.get("proxy", "")
+except Exception:
+    PROXY = ""
+
 REDIRECT = "http://127.0.0.1:8765/callback"
 PORT = 8765
 SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
@@ -46,11 +52,18 @@ def load_client():
     return raw.get("installed") or raw.get("web") or raw
 
 
+def _opener():
+    if PROXY:
+        return urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": PROXY, "https": PROXY}))
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 def post_token(data):
     body = urllib.parse.urlencode(data).encode()
     req = urllib.request.Request(TOKEN_URL, data=body, method="POST",
                                  headers={"Content-Type": "application/x-www-form-urlencoded"})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with _opener().open(req, timeout=20) as r:
         return json.loads(r.read().decode())
 
 
@@ -106,8 +119,8 @@ def main():
     }
     url = AUTH_URL + "?" + urllib.parse.urlencode(params)
     srv = HTTPServer(("127.0.0.1", PORT), Handler)
-    print("浏览器即将打开 Google 授权页；请登录持有本站 GSC 权限的账号并同意只读授权。")
-    webbrowser.open(url)
+    print("请在已登录本站 GSC 权限的 Chrome 中打开下面链接并同意只读授权：")
+    print(url)
 
     # 等待回调，最多 300 秒
     for _ in range(300):

@@ -34,7 +34,8 @@ LOGS = BASE / "logs"
 DATA_DIR.mkdir(exist_ok=True)
 LOGS.mkdir(exist_ok=True)
 
-SITE_ID = urllib.parse.quote(SITE_URL + "/", safe="")
+GSC_ID = CFG.get("gsc_site_id") or (SITE_URL + "/")
+SITE_ID = urllib.parse.quote(GSC_ID, safe="")
 API = ("https://www.googleapis.com/webmasters/v3/sites/"
        f"{SITE_ID}/searchAnalytics/query")
 TOKEN_URL = "https://oauth2.googleapis.com/token"

@@ -1,6 +1,7 @@
 {
   "site_url": "https://meridianlinens.com/",
   "primary_domain": "https://meridianlinens.com/",
+  "gsc_site_id": "sc-domain:meridianlinens.com",
   "proxy": "http://127.0.0.1:7890",
   "local_site": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-09\\new-chat\\meridian-site",
   "local_index": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-09\\new-chat\\meridian-site\\index.html",

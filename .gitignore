@@ -3,6 +3,9 @@
 *.env
 github.env
 
+# OAuth credentials / tokens (client_secret.json, gsc_token.json) never committed
+**/credentials/
+
 # Python cache / build artifacts
 __pycache__/
 *.pyc
