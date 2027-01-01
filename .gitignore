@@ -10,6 +10,8 @@ github.env
 __pycache__/
 *.pyc
 *.exe
+*.bak
+*.bak-*
 
 # Radar runtime data (regenerated locally; do not back up mail queues / leads)
 radar/config.json
