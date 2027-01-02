@@ -565,7 +565,7 @@
       "desc": "Bedding and towel programmes for Kazakhstan, Uzbekistan and surrounding markets; room types, sizes and repeat par recorded before a formal quote.",
       "topic": "地域：中亚酒店布草配套",
       "note": "对应 KZ/UZ/AZ/KG 线索；尺码留报价。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -577,7 +577,7 @@
       "desc": "What buyers across Eastern Europe compare when sourcing bedding and towels: sizes, colourways, samples and freight terms; specs confirmed on the quote.",
       "topic": "地域：东欧及周边采购商选型",
       "note": "对应 RU/BY 线索；不写本地仓。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -589,7 +589,7 @@
       "desc": "Duvet inserts and fills chosen with covers and protectors in one programme; construction, weight and finish confirmed on the formal quote per item.",
       "topic": "品类：被芯与填充配套",
       "note": "填充克重待供货确认；不写死。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -601,7 +601,7 @@
       "desc": "Working out bath, hand and washcloth counts per room from occupancy and turnover, with matched spares; counts on the spec sheet before quoting.",
       "topic": "决策：每房毛巾配置数量测算",
       "note": "配置量按房型；不写死数量。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -613,7 +613,7 @@
       "desc": "Setting sets in use, in the wash and in reserve for sheets, duvets and protectors; par levels follow each property's laundry cycle and repeat turnover.",
       "topic": "决策：床品周转配置量规划",
       "note": "par 级随洗涤节奏；不写死。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -625,7 +625,7 @@
       "desc": "Plain-language notes on care that affects how bedding and towels wear; actual wear depends on laundering, specifics confirmed per item on the quote.",
       "topic": "知识：洗涤护理与耐用性视角",
       "note": "不承诺耐磨/抗菌；以实测为准。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -637,7 +637,7 @@
       "desc": "Programmes for resorts and villas where room types vary and seasonal turnover peaks; colourway, sizes and spares planned before a formal quote.",
       "topic": "客群：度假酒店与独立别墅布草",
       "note": "季节性周转；通用配套思路。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -649,7 +649,7 @@
       "desc": "Which papers and packing lists accompany a wholesale textile shipment; document requirements are confirmed with the forwarder and noted on the quote.",
       "topic": "参考：出口单证与装箱清单",
       "note": "单证以货代与报价为准。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -661,7 +661,7 @@
       "desc": "How a buyer prepares specs, lots and quantities for a tender or framework agreement; criteria and lead times confirmed per formal quote.",
       "topic": "决策：公开招标与框架协议采购",
       "note": "对应 UNOPS/各国招标线索；不承诺中标。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -673,7 +673,7 @@
       "desc": "Bedding and towel programmes for East, West and Southern African markets; sizes, colourways and freight planned before a formal quote.",
       "topic": "地域：非洲酒店布草配套",
       "note": "地域为大类；不写本地仓与认证。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -685,7 +685,7 @@
       "desc": "What South Asian hospitality buyers compare when sourcing sheets, duvets and towels: sizes, samples, par and shipment terms; specifics on the quote.",
       "topic": "地域：南亚采购商选型",
       "note": "尺码与条款留报价。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -697,7 +697,7 @@
       "desc": "Uniform bedding and towel programmes for cabins and public areas, with matched spares for high turnover; cabin sizes and finish confirmed on the quote.",
       "topic": "客群：邮轮与船上布草",
       "note": "船上尺码特殊；通用配套思路。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -709,7 +709,7 @@
       "desc": "Programmes for island resorts and coastal properties across Oceania; sizes, colourways, spare par and export freight arranged before a formal quote.",
       "topic": "地域：大洋洲与太平洋海岛酒店",
       "note": "海岛运输周期长；不写本地仓。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -721,7 +721,7 @@
       "desc": "A plain-language intake checklist for verifying counts, sizes, colours and finish against the order and sample; shortfalls raised before acceptance.",
       "topic": "决策：到货验收与规格核对",
       "note": "验收口径；不写供应商承诺。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     },
     {
@@ -733,7 +733,7 @@
       "desc": "How buyers read construction, finish and wear notes for high-turnover properties; service depends on laundering and is confirmed per item on the quote.",
       "topic": "知识：重使用场景的耐用性判断",
       "note": "不承诺耐磨年限/抗菌；以实测为准。",
-      "status": "draft",
+      "status": "queued",
       "auto_eligible": true
     }
   ]
