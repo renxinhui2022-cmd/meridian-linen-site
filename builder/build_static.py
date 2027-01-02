@@ -512,5 +512,8 @@ io.open(os.path.join(V2, "robots.txt"), "w", encoding="utf-8", newline="\n").wri
 src_verify = os.path.join(BASE, "meridian-site", "google15693276f5c009ec.html")
 if os.path.exists(src_verify):
     shutil.copy(src_verify, os.path.join(V2, "google15693276f5c009ec.html"))
+src_yandex = os.path.join(BASE, "meridian-site", "yandex_bd0625fde4f014e5.html")
+if os.path.exists(src_yandex):
+    shutil.copy(src_yandex, os.path.join(V2, "yandex_bd0625fde4f014e5.html"))
 
 print("DONE")
