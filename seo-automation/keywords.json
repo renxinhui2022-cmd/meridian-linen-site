@@ -1,5 +1,4 @@
 {
-  "note": "长尾词内容队列。状态机：draft=待起草，drafted=草稿已生成待人工核对，published=已上站，skip=暂不做。草稿只存本地 drafts/，核对后再上站，不自动发布。",
   "keywords": [
     {
       "id": "kw-how-choose-sheets",
@@ -735,6 +734,168 @@
       "note": "不承诺耐磨年限/抗菌；以实测为准。",
       "status": "queued",
       "auto_eligible": true
+    },
+    {
+      "id": "kw-terry-and-velour-bath-robes-for-hotel-spas",
+      "kw": "terry and velour bath robes for hotel spas",
+      "group": "category",
+      "status": "queued",
+      "priority": "high",
+      "topic": "品类：酒店/SPA 浴袍（毛圈/割绒），尺码 M–2XL 场景",
+      "note": "克重/尺码待厂家核实，成文不写死；不承诺自有工厂。"
+    },
+    {
+      "id": "kw-cotton-and-poly-cotton-sheet-options-for-hotel-buyers",
+      "kw": "cotton and poly-cotton sheet options for hotel buyers",
+      "group": "category",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "品类：棉与涤棉床单纤维选择对比",
+      "note": "纤维配比与耐洗次数待核实，不写死数值。"
+    },
+    {
+      "id": "kw-matched-white-bed-linen-sets-and-towel-bundles-for-properties",
+      "kw": "matched white bed linen sets and towel bundles for properties",
+      "group": "category",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "品类：白色床品成套与毛巾配套",
+      "note": "配套清单随订单确认，不预设固定件数。"
+    },
+    {
+      "id": "kw-hotel-duvet-and-pillow-fill-choices-explained",
+      "kw": "hotel duvet and pillow fill choices explained",
+      "group": "category",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "品类：被芯/枕芯填充选择（待规格取证）",
+      "note": "填充克重/材质待核实，未取证前只做术语说明。"
+    },
+    {
+      "id": "kw-linen-supply-for-serviced-villas-and-holiday-rentals",
+      "kw": "linen supply for serviced villas and holiday rentals",
+      "group": "segment",
+      "status": "queued",
+      "priority": "high",
+      "topic": "业态：民宿别墅/度假短租布草供应",
+      "note": "起订量与配送按询盘确认。"
+    },
+    {
+      "id": "kw-linen-for-small-boutique-inns-and-country-houses",
+      "kw": "linen for small boutique inns and country houses",
+      "group": "segment",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "业态：精品小客栈/乡野民宿",
+      "note": "小批量配货说明，不承诺零售单件。"
+    },
+    {
+      "id": "kw-hotel-linen-for-caribbean-and-coastal-resort-markets",
+      "kw": "hotel linen for Caribbean and coastal resort markets",
+      "group": "segment",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "地域：加勒比/滨海度假市场",
+      "note": "认证与DDP范围按目的国核实。"
+    },
+    {
+      "id": "kw-linen-for-budget-and-economy-hotel-buyers",
+      "kw": "linen for budget and economy hotel buyers",
+      "group": "segment",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "业态：经济型/平价酒店采购",
+      "note": "成本导向选型，价格以报价为准。"
+    },
+    {
+      "id": "kw-budgeting-a-first-opening-hotel-linen-order",
+      "kw": "budgeting a first-opening hotel linen order",
+      "group": "decision",
+      "status": "queued",
+      "priority": "high",
+      "topic": "决策：开业前布草预算规划",
+      "note": "预算区间待成本底稿，不写死报价。"
+    },
+    {
+      "id": "kw-how-to-evaluate-hotel-linen-supplier-certifications",
+      "kw": "how to evaluate hotel linen supplier certifications",
+      "group": "decision",
+      "status": "queued",
+      "priority": "high",
+      "topic": "决策：如何评估供应商资质与认证",
+      "note": "只讲买方核验要点，不自称持有未核实认证。"
+    },
+    {
+      "id": "kw-minimum-order-quantity-and-small-batch-linen-for-new-properties",
+      "kw": "minimum order quantity and small batch linen for new properties",
+      "group": "decision",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "决策：起订量与小批量新客户",
+      "note": "MOQ 以站点 100 件/款口径为准。"
+    },
+    {
+      "id": "kw-assessing-fabric-durability-and-wash-cycles-before-ordering",
+      "kw": "assessing fabric durability and wash cycles before ordering",
+      "group": "decision",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "决策：下单前评估面料耐洗与寿命",
+      "note": "耐洗次数待厂家数据，不夸大寿命。"
+    },
+    {
+      "id": "kw-repeat-order-colour-and-fabric-match-for-existing-linen",
+      "kw": "repeat order colour and fabric match for existing linen",
+      "group": "decision",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "决策：补单时颜色/面料一致性",
+      "note": "补单配色以实样与缸号为准。"
+    },
+    {
+      "id": "kw-spare-linen-stock-and-backup-units-for-hotel-rooms",
+      "kw": "spare linen stock and backup units for hotel rooms",
+      "group": "operations",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "运营：客房备用布草与周转库存",
+      "note": "备用件数量随翻台率，不写死比例。"
+    },
+    {
+      "id": "kw-linen-kits-for-short-term-rental-hosts-and-vacation-listings",
+      "kw": "linen kits for short-term rental hosts and vacation listings",
+      "group": "operations",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "运营：短租房东布草套装",
+      "note": "套装构成按订单，不零售单件。"
+    },
+    {
+      "id": "kw-coordinating-bed-linen-and-table-linen-for-one-property",
+      "kw": "coordinating bed linen and table linen for one property",
+      "group": "operations",
+      "status": "queued",
+      "priority": "low",
+      "topic": "运营：同一场客房布草与台布搭配",
+      "note": "跨品类配货由我方统筹，不展示未核实单品。"
+    },
+    {
+      "id": "kw-thread-count-gsm-and-weave-explained-for-linen-buyers",
+      "kw": "thread count GSM and weave explained for linen buyers",
+      "group": "reference",
+      "status": "queued",
+      "priority": "high",
+      "topic": "术语：纱支/克重/织法解读",
+      "note": "术语解释为主，具体数值待规格核对。"
+    },
+    {
+      "id": "kw-common-hotel-linen-size-labels-and-mattress-fit-terms",
+      "kw": "common hotel linen size labels and mattress fit terms",
+      "group": "reference",
+      "status": "queued",
+      "priority": "medium",
+      "topic": "术语：床品尺寸标签与床垫贴合术语",
+      "note": "尺寸适配随床垫深度确认。"
     }
   ]
 }

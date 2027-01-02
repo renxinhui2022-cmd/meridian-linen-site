@@ -151,11 +151,13 @@ def head_html(art):
                           "telephone": "+86 13437285164",
                           "email": "sales@meridianlinens.com",
                           "availableLanguage": ["English"]},
-         "description": "Trade-only supplier of made-to-measure hotel bed and bath linen. MOQ 100 pieces per item, DDP to EU, UK, US, AU and UAE."},
+         "description": "Trade-only supplier of made-to-measure hotel bed and bath linen. MOQ 100 pieces per item, DDP to EU, UK, US, AU and UAE.",
+         "sameAs": ["https://enterpriseleague.com/company/meridian-hotel-linen-atelier"]},
         {"@type": "WebSite", "@id": "#site", "publisher": {"@id": "#org"},
          "name": "Meridian", "url": DOMAIN + "/"},
         {"@type": "WebPage", "@id": "#page", "url": url,
-         "name": art["title"], "description": art["desc"], "inLanguage": "en"},
+         "name": art["title"], "description": art["desc"], "inLanguage": "en",
+         "datePublished": art.get("published_at", "")},
     ]
     if faq:
         graph.append({"@type": "FAQPage", "mainEntity": [

@@ -153,7 +153,8 @@ ORG = {
   "address":{"@type":"PostalAddress","addressLocality":"Nantong","addressRegion":"Jiangsu","addressCountry":"CN"},
   "contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+86 13437285164",
     "email":"sales@meridianlinens.com","availableLanguage":["English"]},
-  "description":"Trade-only supplier of made-to-measure hotel bed and bath linen. MOQ 100 pieces per item, DDP to EU, UK, US, AU and UAE."
+  "description":"Trade-only supplier of made-to-measure hotel bed and bath linen. MOQ 100 pieces per item, DDP to EU, UK, US, AU and UAE.",
+  "sameAs":["https://enterpriseleague.com/company/meridian-hotel-linen-atelier"]
 }
 PRODUCTS = [
   ("Signature 120s Sateen Suite Set","120s long-staple cotton sateen. Duvet cover, fitted sheet, two pillowcases. 118 gsm, 400 thread count equivalent."),
