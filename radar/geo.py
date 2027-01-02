@@ -243,6 +243,8 @@ NAME_TO_CODE = {
     "hungary": "HU", "romania": "RO", "bulgaria": "BG", "serbia": "RS",
     "slovakia": "SK", "lithuania": "LT", "latvia": "LV", "estonia": "EE",
     "finland": "FI", "ireland": "IE",
+    "australia": "AU", "canada": "CA", "south africa": "ZA",
+    "mexico": "MX", "thailand": "TH",
 }
 
 

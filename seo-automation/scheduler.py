@@ -109,9 +109,11 @@ def main():
                 log(f"draft exit={dj}")
                 pc, po = run_step("publish_articles.py", ["--deploy"])
                 log(f"publish exit={pc}")
+                ic, io = run_step("indexnow_ping.py")
+                log(f"indexnow exit={ic}")
                 save_state({"last_ok": today, "health_exit": hc, "deep_exit": dc_deep,
                             "gsc_exit": gc, "auto_exit": ac, "draft_exit": dj,
-                            "publish_exit": pc,
+                            "publish_exit": pc, "indexnow_exit": ic,
                             "at": now.isoformat(timespec="seconds")})
             time.sleep(POLL_SEC)
     finally:

@@ -26,11 +26,28 @@
     "description_min_len": 70,
     "description_max_len": 170,
     "warn_feishu_domain": "feishu.cn",
-    "forbidden_terms": ["priceCurrency", "woven and embroidered in Nantong", "mill-direct", "mill direct", "our mill", "mill owner", "factory direct", "same mill", "line walk", "embroidery floor", "audit the mill"]
+    "forbidden_terms": [
+      "priceCurrency",
+      "woven and embroidered in Nantong",
+      "mill-direct",
+      "mill direct",
+      "our mill",
+      "mill owner",
+      "factory direct",
+      "same mill",
+      "line walk",
+      "embroidery floor",
+      "audit the mill"
+    ]
   },
   "draft": {
     "max_per_run": 2,
     "drafts_dir": "drafts",
     "keywords_file": "keywords.json"
+  },
+  "indexnow": {
+    "enabled": true,
+    "key": "08cf35d57ee6c794a9f574b9dea523c2",
+    "_说明": "IndexNow 推送协议：key 文件 {key}.txt 在站点根目录；发文后脚本 POST api.indexnow.org，一次通知 Bing/Yandex/Naver/Seznam；Google 不参与。"
   }
 }

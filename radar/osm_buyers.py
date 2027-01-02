@@ -75,6 +75,12 @@ COUNTRIES = {
     # 东南亚
     "Malaysia": (1.26, 99.60, 7.70, 119.30),
     "Philippines": (4.60, 116.90, 21.10, 126.60),
+    # 探针达标新增（2027-01-02，详见 data/osm_country_probe.json）
+    "Australia": (-43.90, 113.30, -10.50, 153.60),
+    "Canada": (41.70, -141.00, 83.10, -52.60),
+    "Mexico": (14.50, -118.70, 32.70, -86.60),
+    "South Africa": (-34.80, 16.50, -22.10, 32.90),
+    "Thailand": (5.60, 97.30, 20.50, 105.60),
     # 东南欧/东欧
     "Portugal": (36.90, -9.50, 42.20, -6.20),
     "Greece": (34.80, 19.40, 41.70, 26.60),
@@ -86,8 +92,12 @@ COUNTRIES = {
 }
 
 # 品类：酒店布草主攻（膜/汽修品类已收敛，不再采集）
+# 住宿业态覆盖 hotel/B&B民宿/公寓酒店/青旅/汽车旅馆/度假村/度假公寓/木屋；
+# id 前缀沿用 hotel 以避免存量 element 被重复入库。
+_LODGING_TAGS = ("hotel|guest_house|aparthotel|hostel|motel|resort|apartment|chalet")
 CATEGORIES = {
-    "hotel": ('["tourism"="hotel"]', "酒店/民宿（家纺·布草买家）"),
+    "hotel": (f'["tourism"~"^({_LODGING_TAGS})$"]',
+              "住宿业态（酒店/B&B/民宿/公寓酒店/青旅/度假村/度假公寓/木屋）"),
 }
 
 # 美国分块（south,west,north,east）：全美国单次查询负载大、易超时/400，切块后单块 2s 内返回
@@ -100,7 +110,7 @@ US_BLOCKS = [
 
 # 美国定向采集品类（酒店 + 商业洗衣/干洗）
 US_CATEGORIES = {
-    "hotel": ('["tourism"="hotel"]', "酒店/民宿（家纺·布草买家）"),
+    "hotel": (f'["tourism"~"^({_LODGING_TAGS})$"]', "住宿业态（酒店/B&B/民宿/公寓酒店/度假村等）"),
     "laundry": ('["shop"="laundry"]', "商业洗衣/布草租赁（B2B）"),
     "dry_cleaning": ('["shop"="dry_cleaning"]', "干洗/洗衣门店（C级市场证据）"),
 }
